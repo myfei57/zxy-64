@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>PCS</title>
+</head>
+<body>
+  <h1>PCS</h1>
+  <dl>
+    <dt>Mode</dt><dd id="mode"></dd>
+    <dt>Power</dt><dd id="power"></dd>
+    <dt>Current</dt><dd id="current"></dd>
+    <dt>Temp</dt><dd id="temp"></dd>
+  </dl>
+  <script>
+    fetch('/api/pcs').then(r => r.json()).then(p => {
+      document.querySelector('#mode').textContent = p.mode;
+      document.querySelector('#power').textContent = p.power;
+      document.querySelector('#current').textContent = p.current;
+      document.querySelector('#temp').textContent = p.temp;
+    });
+  </script>
+</body>
+</html>
