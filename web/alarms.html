@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Alarms</title>
+</head>
+<body>
+  <h1>Alarms</h1>
+  <ul id="alarms"></ul>
+  <script>
+    fetch('/api/alarms').then(r => r.json()).then(rows => {
+      document.querySelector('#alarms').innerHTML = rows.map(a => `<li>${a.kind}: ${a.subject} - ${a.message}</li>`).join('');
+    });
+  </script>
+</body>
+</html>
