@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Power</title>
+</head>
+<body>
+  <h1>Power</h1>
+  <dl>
+    <dt>Grid Limit</dt><dd id="limit"></dd>
+    <dt>Connected</dt><dd id="connected"></dd>
+    <dt>Power</dt><dd id="power"></dd>
+    <dt>Charge Quota</dt><dd id="charge"></dd>
+    <dt>Discharge Quota</dt><dd id="discharge"></dd>
+  </dl>
+  <script>
+    fetch('/api/power').then(r => r.json()).then(p => {
+      document.querySelector('#limit').textContent = p.grid_limit;
+      document.querySelector('#connected').textContent = p.grid_connected;
+      document.querySelector('#power').textContent = p.power;
+      document.querySelector('#charge').textContent = p.charge_quota;
+      document.querySelector('#discharge').textContent = p.discharge_quota;
+    });
+  </script>
+</body>
+</html>
