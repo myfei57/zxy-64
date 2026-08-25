@@ -14,6 +14,13 @@ const (
 	ModeIsland Mode = "island"
 )
 
+// PCS is the power conversion system state machine. Every field is guarded by
+// mu; there is no field that may be read or written without holding the lock.
+// Composite operations (mode transitions, snapshots, protection checks) are
+// performed inside a single critical section so the machine is never observed
+// in a half-migrated state (e.g. mode grid but output already cut), which is
+// what caused spurious output-phase protection trips under concurrent
+// grid/island transfer requests.
 type PCS struct {
 	mu               sync.Mutex
 	mode             Mode

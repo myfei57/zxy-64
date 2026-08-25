@@ -21,16 +21,21 @@ func (c *Controller) pcsPage(w http.ResponseWriter, req *http.Request) {
 }
 
 func (c *Controller) apiPcs(w http.ResponseWriter, req *http.Request) {
+	// Single atomic read of the PCS state so every field in the response
+	// comes from the same instant. Building the view from individual
+	// Mode()/Power()/Current() calls would let a concurrent Transfer or Cut
+	// interleave between reads and return a torn (half-grid/half-cut) view.
+	v := c.pcs.View(1200, 120)
 	writeJSON(w, http.StatusOK, pcsView{
-		Mode:              string(c.pcs.Mode()),
-		Power:             c.pcs.Power(),
-		Current:           c.pcs.Current(),
-		Temp:              c.pcs.Temp(),
-		OverPower:         c.pcs.OverPower(1200),
-		OverCurrent:       c.pcs.OverCurrent(120),
-		ProtectionTripped: c.pcs.ProtectionTripped(1200, 120),
-		Efficiency:        c.pcs.Efficiency(c.pcs.Power()),
-		LossPower:         c.pcs.LossPower(c.pcs.Power()),
+		Mode:              v.Mode,
+		Power:             v.Power,
+		Current:           v.Current,
+		Temp:              v.Temp,
+		OverPower:         v.OverPower,
+		OverCurrent:       v.OverCurrent,
+		ProtectionTripped: v.ProtectionTripped,
+		Efficiency:        c.pcs.Efficiency(v.Power),
+		LossPower:         c.pcs.LossPower(v.Power),
 	})
 }
 
