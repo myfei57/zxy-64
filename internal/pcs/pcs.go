@@ -15,14 +15,13 @@ const (
 )
 
 type PCS struct {
-	mu               sync.Mutex
-	mode             Mode
-	power            float64
-	current          float64
-	temp             float64
-	transferCount    int
-	thermal          *temp.Thermal
-	baselineSnapshot float64
+	mu            sync.Mutex
+	mode          Mode
+	power         float64
+	current       float64
+	temp          float64
+	transferCount int
+	thermal       *temp.Thermal
 }
 
 func New() *PCS {

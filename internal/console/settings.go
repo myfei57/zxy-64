@@ -32,9 +32,19 @@ func (c *Controller) apiReplaceCells(w http.ResponseWriter, req *http.Request) {
 		return
 	}
 	r.ReplaceCells(cells, rating)
+	// A fresh cell rating is the new derate baseline. Refresh the thermal
+	// baseline immediately so subsequent derating uses the latest rating
+	// instead of the pre-replacement value — otherwise a normal operating
+	// temperature is judged against the old, lower baseline and clamps charge.
+	if rating > 0 {
+		c.thermal.UpdateBaseline(rating)
+	}
 	c.audit.Mark("rack", r.ID, "cells replaced")
 	_ = c.SaveAudit()
-	writeJSON(w, http.StatusOK, map[string]int{"cells": r.CellCount()})
+	writeJSON(w, http.StatusOK, map[string]any{
+		"cells":    r.CellCount(),
+		"baseline": c.thermal.CurrentBaseline(),
+	})
 }
 
 func (c *Controller) apiSetVoltageOK(w http.ResponseWriter, req *http.Request) {
