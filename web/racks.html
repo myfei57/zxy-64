@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Battery Racks</title>
+</head>
+<body>
+  <h1>Battery Racks</h1>
+  <table id="racks">
+    <thead><tr><th>ID</th><th>Number</th><th>SOC</th><th>Temp</th><th>Cells</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <script>
+    fetch('/api/racks').then(r => r.json()).then(rows => {
+      const body = document.querySelector('#racks tbody');
+      body.innerHTML = rows.map(r => `<tr><td>${r.id}</td><td>${r.number}</td><td>${r.soc}</td><td>${r.temp}</td><td>${r.cells}</td></tr>`).join('');
+    });
+  </script>
+</body>
+</html>
